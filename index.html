@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير شامل - نظام كشف الاحتيال الذكي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #06b6d4;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark-text);
+            line-height: 1.8;
+            padding: 20px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #6c757d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .header .badge {
+            background: linear-gradient(135deg, var(--success-color), #059669);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .overview-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .overview-section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .overview-item {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .overview-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-card .icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-card h3 .check-icon {
+            color: var(--success-color);
+            font-size: 1.3rem;
+        }
+
+        .feature-card .what-it-offers {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 3px solid var(--secondary-color);
+        }
+
+        .feature-card .what-it-offers h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-card .what-it-offers h4 i {
+            color: var(--secondary-color);
+        }
+
+        .feature-card .how-it-works {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+        }
+
+        .feature-card .how-it-works h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-card .how-it-works h4 i {
+            color: var(--warning-color);
+        }
+
+        .feature-card .how-it-works ol {
+            padding-right: 20px;
+            margin-bottom: 0;
+        }
+
+        .feature-card .how-it-works li {
+            margin-bottom: 12px;
+            color: #495057;
+        }
+
+        .feature-card .code-location {
+            background: #e9ecef;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .feature-card .code-location i {
+            color: var(--primary-color);
+            margin-left: 5px;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .badge-item {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .stats-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .footer p {
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+
+        .phase-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .model-metrics {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .model-metrics table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .model-metrics th,
+        .model-metrics td {
+            padding: 10px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .model-metrics th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .model-metrics tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header .subtitle {
+                font-size: 1rem;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+
+            .feature-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .feature-card .icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-shield-alt"></i> تقرير شامل - نظام كشف الاحتيال الذكي</h1>
+            <p class="subtitle">نظام متكامل للكشف عن المعاملات المالية الاحتيالية باستخدام الذكاء الاصطناعي</p>
+            <span class="badge"><i class="fas fa-check-circle"></i> مكتمل وجاهز للاستخدام</span>
+            <span class="badge"><i class="fas fa-brain"></i> Python | Streamlit | Machine Learning</span>
+            <span class="badge"><i class="fas fa-language"></i> دعم كامل للعربية والإنجليزية</span>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="overview-section">
+            <h2><i class="fas fa-info-circle"></i> نظرة عامة على المشروع</h2>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <strong><i class="fas fa-project-diagram"></i> اسم المشروع:</strong>
+                    FraudDetectAI - نظام كشف الاحتيال الذكي
+                </div>
+                <div class="overview-item">
+                    <strong><i class="fas fa-bullseye"></i> الهدف:</strong>
+                    كشف المعاملات المالية الاحتيالية باستخدام 3 نماذج تعلم آلي متقدمة
+                </div>
+                <div class="overview-item">
+                    <strong><i class="fas fa-code"></i> التقنيات:</strong>
+                    Python, Streamlit, scikit-learn, XGBoost, Random Forest, Logistic Regression
+                </div>
+                <div class="overview-item">
+                    <strong><i class="fas fa-check-circle"></i> الحالة:</strong>
+                    مكتمل وجاهز للاستخدام
+                </div>
+            </div>
+        </div>
+
+        <!-- What It Offers -->
+        <div class="overview-section">
+            <h2><i class="fas fa-star"></i> ما يقدمه المشروع</h2>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-brain"></i> 1. كشف احتيال ذكي</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>3 نماذج تعلم آلي متقدمة</li>
+                            <li>تحليل فوري للمعاملات</li>
+                            <li>مستويات مخاطرة متعددة</li>
+                            <li>دقة عالية جداً (99.3% ROC-AUC)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-chart-line"></i> 2. لوحة تحكم تفاعلية</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>واجهة Streamlit حديثة</li>
+                            <li>رسوم بيانية تفاعلية</li>
+                            <li>تحليل المعاملات في الوقت الفعلي</li>
+                            <li>مقارنة أداء النماذج</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-cogs"></i> 3. هندسة خصائص متقدمة</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>بناء خصائص زمنية</li>
+                            <li>كشف أخطاء الحسابات</li>
+                            <li>تحليل نسب المبالغ</li>
+                            <li>كشف إفراغ الحسابات</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-balance-scale"></i> 4. معالجة البيانات غير المتوازنة</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>Class Weighting</li>
+                            <li>Scale Pos Weight لـ XGBoost</li>
+                            <li>Stratified Cross-Validation</li>
+                            <li>مقاييس PR-AUC محسّنة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 1: Data Processing -->
+        <div class="phase-header">
+            <i class="fas fa-database"></i> المرحلة 1: معالجة البيانات
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-broom"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                1.1 تنظيف وتحضير البيانات
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>تنظيف شامل لبيانات المعاملات المالية وتحويلها من CSV إلى Parquet لتحسين الأداء.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>قراءة البيانات</strong>: من <code>data/raw/dataset_FraudDetectAI.csv</code> (مليون سجل)</li>
+                    <li><strong>التحقق من الجودة</strong>: فحص القيم المفقودة والأنماط الشاذة</li>
+                    <li><strong>تنظيف البيانات</strong>: إزالة القيم غير الصالحة والتحقق من النطاقات</li>
+                    <li><strong>التحويل</strong>: تحويل إلى Parquet لتحسين سرعة القراءة</li>
+                    <li><strong>الحفظ</strong>: حفظ في <code>data/processed/paysim_clean_1M.parquet</code></li>
+                </ol>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>src/data/load_data.py</code>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-magic"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                1.2 هندسة الخصائص (Feature Engineering)
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>بناء خصائص ذكية تكشف أنماط الاحتيال من البيانات الخام.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>الخصائص الزمنية</strong>: hour_of_day, day_of_month, is_weekend</li>
+                    <li><strong>خصائص الأخطاء</strong>: error_balance_orig, error_balance_dest, has_balance_error</li>
+                    <li><strong>خصائص النسب</strong>: amount_to_oldbalance_ratio, deltaOrg, deltaDest</li>
+                    <li><strong>خصائص الإفراغ</strong>: account_emptied, dest_was_empty</li>
+                    <li><strong>One-Hot Encoding</strong>: تحويل نوع المعاملة إلى خصائص منفصلة</li>
+                    <li><strong>الحفظ</strong>: حفظ في <code>data/processed/paysim_features.parquet</code></li>
+                </ol>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>src/features/build_features.py</code>
+            </div>
+        </div>
+
+        <!-- Phase 2: Model Training -->
+        <div class="phase-header">
+            <i class="fas fa-robot"></i> المرحلة 2: تدريب النماذج
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                2.1 تدريب النماذج الأساسية
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>تدريب 3 نماذج تعلم آلي متقدمة مع معالجة البيانات غير المتوازنة و Cross-Validation.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>تحميل البيانات</strong>: قراءة بيانات التدريب من <code>data/processed/paysim_features.parquet</code></li>
+                    <li><strong>تقسيم البيانات</strong>: 80% تدريب، 20% اختبار (Stratified Split)</li>
+                    <li><strong>معالجة عدم التوازن</strong>: Class Weighting و Scale Pos Weight</li>
+                    <li><strong>Cross-Validation</strong>: 5-fold Stratified CV لتقييم الأداء</li>
+                    <li><strong>المقاييس</strong>: ROC-AUC, PR-AUC, Precision, Recall, F1-Score</li>
+                    <li><strong>الحفظ</strong>: حفظ النماذج في <code>models/</code></li>
+                </ol>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>src/models/baseline.py</code> و <code>src/models/model_development.py</code>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                2.2 تقييم ومقارنة النماذج
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>تقييم شامل لأداء النماذج ومقارنتها لتحديد أفضل نموذج.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>اختبار النماذج</strong>: تقييم على بيانات الاختبار</li>
+                    <li><strong>مقاييس متعددة</strong>: ROC-AUC, PR-AUC, Precision, Recall, F1-Score</li>
+                    <li><strong>تحليل التكلفة</strong>: حساب تكلفة False Positives و False Negatives</li>
+                    <li><strong>عتبة القرار</strong>: تحديد العتبة المثلى بناءً على التكلفة</li>
+                    <li><strong>التقارير</strong>: حفظ التقارير في <code>models/evaluation_reports/</code></li>
+                </ol>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>src/models/evaluation_and_threshold_analysis.py</code>
+            </div>
+        </div>
+
+        <!-- Phase 3: Dashboard -->
+        <div class="phase-header">
+            <i class="fas fa-tachometer-alt"></i> المرحلة 3: لوحة التحكم التفاعلية
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-desktop"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                3.1 لوحة التحكم الرئيسية
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>واجهة Streamlit تفاعلية لفحص المعاملات وعرض النتائج والإحصائيات.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>فحص المعاملات</strong>: إدخال تفاصيل المعاملة والحصول على التنبؤ الفوري</li>
+                    <li><strong>مقارنة النماذج</strong>: عرض أداء النماذج الثلاثة</li>
+                    <li><strong>تحليل العتبة</strong>: تحليل تكلفة False Positives و False Negatives</li>
+                    <li><strong>تقييم المخاطر</strong>: تصنيف المعاملات حسب مستوى المخاطرة</li>
+                    <li><strong>الرسوم البيانية</strong>: رسوم تفاعلية باستخدام Plotly</li>
+                </ol>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>dashboard/app.py</code>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-language"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                3.2 دعم متعدد اللغات
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>دعم كامل للعربية والإنجليزية مع تصميم متجاوب RTL/LTR.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>تبديل اللغة</strong>: زر تبديل سهل بين العربية والإنجليزية</li>
+                    <li><strong>RTL Support</strong>: دعم كامل للاتجاه من اليمين لليسار</li>
+                    <li><strong>Session State</strong>: حفظ تفضيل اللغة في الجلسة</li>
+                    <li><strong>تصميم متجاوب</strong>: يعمل على جميع الأجهزة (كمبيوتر، جوال، تابلت)</li>
+                </ol>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>dashboard/app.py</code>
+            </div>
+        </div>
+
+        <!-- Phase 4: Models & Evaluation -->
+        <div class="phase-header">
+            <i class="fas fa-chart-line"></i> المرحلة 4: النماذج والتقييم
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-tree"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                4.1 Random Forest (الأفضل أداءً)
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>نموذج Random Forest مع 200 شجرة، معالجة متوازنة للفئات، وأداء ممتاز في كشف الاحتيال.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>الخوارزمية</strong>: Random Forest مع 200 شجرة (n_estimators=200)</li>
+                    <li><strong>المعالجة</strong>: class_weight='balanced_subsample' لمعالجة عدم التوازن</li>
+                    <li><strong>Hyperparameters</strong>: max_depth=10, min_samples_split=5, min_samples_leaf=2</li>
+                    <li><strong>Cross-Validation</strong>: 5-fold Stratified CV</li>
+                    <li><strong>الأداء</strong>: أفضل نموذج في جميع المقاييس</li>
+                </ol>
+            </div>
+            <div class="model-metrics">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px;"><i class="fas fa-chart-bar"></i> مقاييس الأداء:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المقياس</th>
+                            <th>القيمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ROC-AUC</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">99.33%</span></td>
+                            <td>القدرة على التمييز بين الاحتيال والعادي (ممتاز جداً)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PR-AUC</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">94.95%</span></td>
+                            <td>الأداء على البيانات غير المتوازنة (ممتاز جداً)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precision</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">100%</span></td>
+                            <td>دقة التنبؤات (لا توجد تنبؤات خاطئة إيجابية)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recall</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">93.46%</span></td>
+                            <td>القدرة على اكتشاف 93.46% من حالات الاحتيال</td>
+                        </tr>
+                        <tr>
+                            <td><strong>F1-Score</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">96.62%</span></td>
+                            <td>متوسط Precision و Recall (ممتاز)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Accuracy</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">99.99%</span></td>
+                            <td>الدقة الإجمالية (ممتاز جداً)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="background: #d1fae5; border-right: 4px solid #10b981; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h4 style="color: #065f46; margin-bottom: 15px;"><i class="fas fa-check-circle"></i> تحليل الأداء:</h4>
+                <div style="color: #065f46;">
+                    <p><strong>✅ النموذج يحقق أداءً ممتازاً:</strong></p>
+                    <ul style="margin-top: 10px; padding-right: 25px; line-height: 1.8;">
+                        <li><strong>ROC-AUC: 99.33%</strong> - تمييز ممتاز بين الاحتيال والعادي</li>
+                        <li><strong>PR-AUC: 94.95%</strong> - أداء عالي جداً على البيانات غير المتوازنة</li>
+                        <li><strong>Precision: 100%</strong> - لا توجد تنبؤات خاطئة إيجابية (False Positives)</li>
+                        <li><strong>Recall: 93.46%</strong> - يكتشف 93.46% من حالات الاحتيال</li>
+                        <li><strong>F1-Score: 96.62%</strong> - توازن ممتاز بين Precision و Recall</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> هذا هو أفضل نموذج ويستخدم كالنموذج الافتراضي في لوحة التحكم
+                    </p>
+                </div>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>models/random_forest_model.pkl</code>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                4.2 XGBoost
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>نموذج XGBoost محسّن مع معالجة متقدمة للبيانات غير المتوازنة.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>الخوارزمية</strong>: XGBoost مع 200 شجرة</li>
+                    <li><strong>المعالجة</strong>: scale_pos_weight محسوب تلقائياً</li>
+                    <li><strong>Hyperparameters</strong>: max_depth=6, learning_rate=0.1, subsample=0.8</li>
+                    <li><strong>Cross-Validation</strong>: 5-fold Stratified CV</li>
+                    <li><strong>الأداء</strong>: أداء قريب جداً من Random Forest</li>
+                </ol>
+            </div>
+            <div class="model-metrics">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px;"><i class="fas fa-chart-bar"></i> مقاييس الأداء:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المقياس</th>
+                            <th>القيمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ROC-AUC</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">99.27%</span></td>
+                            <td>القدرة على التمييز بين الاحتيال والعادي (ممتاز جداً)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PR-AUC</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">93.79%</span></td>
+                            <td>الأداء على البيانات غير المتوازنة (ممتاز)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precision</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">100%</span></td>
+                            <td>دقة التنبؤات (لا توجد تنبؤات خاطئة إيجابية)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recall</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">93.46%</span></td>
+                            <td>القدرة على اكتشاف 93.46% من حالات الاحتيال</td>
+                        </tr>
+                        <tr>
+                            <td><strong>F1-Score</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">96.62%</span></td>
+                            <td>متوسط Precision و Recall (ممتاز)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>models/xgboost_model.pkl</code>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>
+                <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                4.3 Logistic Regression
+            </h3>
+            <div class="what-it-offers">
+                <h4><i class="fas fa-info-circle"></i> ما يقدمه:</h4>
+                <p>نموذج Logistic Regression بسيط وسريع مع معالجة متوازنة للفئات.</p>
+            </div>
+            <div class="how-it-works">
+                <h4><i class="fas fa-cogs"></i> كيف يعمل:</h4>
+                <ol>
+                    <li><strong>الخوارزمية</strong>: Logistic Regression مع class_weight='balanced'</li>
+                    <li><strong>المعالجة</strong>: معالجة متوازنة للفئات</li>
+                    <li><strong>Solver</strong>: 'lbfgs' للتحسين</li>
+                    <li><strong>Max Iterations</strong>: 1000</li>
+                    <li><strong>الأداء</strong>: أداء جيد لكن أقل من Random Forest و XGBoost</li>
+                </ol>
+            </div>
+            <div class="model-metrics">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px;"><i class="fas fa-chart-bar"></i> مقاييس الأداء:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المقياس</th>
+                            <th>القيمة</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ROC-AUC</strong></td>
+                            <td><span style="color: #f59e0b; font-weight: 700;">97.42%</span></td>
+                            <td>القدرة على التمييز بين الاحتيال والعادي (جيد جداً)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PR-AUC</strong></td>
+                            <td><span style="color: #f59e0b; font-weight: 700;">40.96%</span></td>
+                            <td>الأداء على البيانات غير المتوازنة (مقبول)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precision</strong></td>
+                            <td><span style="color: #f59e0b; font-weight: 700;">1.21%</span></td>
+                            <td>دقة التنبؤات (منخفضة نسبياً)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recall</strong></td>
+                            <td><span style="color: #10b981; font-weight: 700;">92.52%</span></td>
+                            <td>القدرة على اكتشاف 92.52% من حالات الاحتيال (ممتاز)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>F1-Score</strong></td>
+                            <td><span style="color: #f59e0b; font-weight: 700;">2.39%</span></td>
+                            <td>متوسط Precision و Recall (منخفض)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="background: #fef3c7; border-right: 4px solid #f59e0b; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h4 style="color: #92400e; margin-bottom: 15px;"><i class="fas fa-info-circle"></i> ملاحظات:</h4>
+                <div style="color: #92400e;">
+                    <p><strong>⚠️ النموذج يحقق Recall ممتاز لكن Precision منخفض:</strong></p>
+                    <ul style="margin-top: 10px; padding-right: 25px; line-height: 1.8;">
+                        <li><strong>Recall: 92.52%</strong> - يكتشف معظم حالات الاحتيال (ممتاز)</li>
+                        <li><strong>Precision: 1.21%</strong> - لديه الكثير من False Positives</li>
+                        <li><strong>ROC-AUC: 97.42%</strong> - تمييز جيد لكن أقل من النماذج الأخرى</li>
+                        <li><strong>PR-AUC: 40.96%</strong> - أداء منخفض على البيانات غير المتوازنة</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> هذا النموذج مفيد للكشف المبكر لكن قد ينتج تحذيرات كثيرة
+                    </p>
+                </div>
+            </div>
+            <div class="code-location">
+                <i class="fas fa-code"></i> <strong>الموقع في الكود:</strong> <code>models/logistic_regression_model.pkl</code>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-section">
+            <h2 style="color: var(--primary-color); font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-chart-bar"></i> إحصائيات المشروع
+            </h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number">1,000,000</div>
+                    <div class="label">سجل بيانات</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">3</div>
+                    <div class="label">نماذج تعلم آلي</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">99.33%</div>
+                    <div class="label">ROC-AUC (Random Forest)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">94.95%</div>
+                    <div class="label">PR-AUC (Random Forest)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">100%</div>
+                    <div class="label">Precision (Random Forest)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">93.46%</div>
+                    <div class="label">Recall (Random Forest)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">96.62%</div>
+                    <div class="label">F1-Score (Random Forest)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">20+</div>
+                    <div class="label">خاصية محسوبة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Features -->
+        <div class="phase-header">
+            <i class="fas fa-star"></i> الميزات الرئيسية
+        </div>
+
+        <div class="overview-section">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-brain"></i> 1. ذكاء اصطناعي متقدم</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>3 نماذج تعلم آلي محسّنة</li>
+                            <li>معالجة متوازنة للفئات</li>
+                            <li>Cross-Validation للتقييم</li>
+                            <li>مقاييس أداء شاملة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-globe"></i> 2. واجهة متعددة اللغات</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>دعم كامل للعربية والإنجليزية</li>
+                            <li>RTL/LTR تلقائي</li>
+                            <li>تبديل سهل للغة</li>
+                            <li>تصميم متجاوب</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-cogs"></i> 3. هندسة خصائص متقدمة</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>خصائص زمنية</li>
+                            <li>كشف أخطاء الحسابات</li>
+                            <li>تحليل نسب المبالغ</li>
+                            <li>كشف إفراغ الحسابات</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-balance-scale"></i> 4. معالجة البيانات غير المتوازنة</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>Class Weighting</li>
+                            <li>Scale Pos Weight</li>
+                            <li>Stratified Cross-Validation</li>
+                            <li>مقاييس PR-AUC محسّنة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-chart-line"></i> 5. تحليل شامل</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>تحليل التكلفة</li>
+                            <li>عتبة القرار المثلى</li>
+                            <li>مقارنة النماذج</li>
+                            <li>رسوم بيانية تفاعلية</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="overview-item">
+                        <strong><i class="fas fa-cloud"></i> 6. نشر سهل</strong>
+                        <ul style="margin-top: 10px; padding-right: 20px;">
+                            <li>نشر على Streamlit Cloud</li>
+                            <li>سهولة الوصول</li>
+                            <li>أداء عالي</li>
+                            <li>تحديثات تلقائية</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="overview-section">
+            <h2><i class="fas fa-check-circle"></i> الخلاصة</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #495057;">
+                تم تنفيذ نظام متكامل لكشف الاحتيال يوفر:
+            </p>
+            <ul style="margin-top: 15px; padding-right: 30px; font-size: 1.05rem; line-height: 2;">
+                <li><i class="fas fa-check text-success"></i> كشف احتيال دقيق جداً (ROC-AUC: 99.33%, PR-AUC: 94.95%)</li>
+                <li><i class="fas fa-check text-success"></i> 3 نماذج تعلم آلي متقدمة (Random Forest, XGBoost, Logistic Regression)</li>
+                <li><i class="fas fa-check text-success"></i> لوحة تحكم تفاعلية متعددة اللغات</li>
+                <li><i class="fas fa-check text-success"></i> هندسة خصائص متقدمة تكشف أنماط الاحتيال</li>
+                <li><i class="fas fa-check text-success"></i> معالجة متوازنة للبيانات غير المتوازنة</li>
+                <li><i class="fas fa-check text-success"></i> تحليل شامل للتكلفة وعتبة القرار</li>
+                <li><i class="fas fa-check text-success"></i> نشر سهل على Streamlit Cloud</li>
+                <li><i class="fas fa-check text-success"></i> أداء ممتاز (Precision: 100%, Recall: 93.46%)</li>
+            </ul>
+            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); padding: 20px; border-radius: 10px; margin-top: 20px; border-right: 4px solid var(--success-color);">
+                <p style="font-size: 1.15rem; font-weight: 600; color: var(--success-color); margin: 0;">
+                    <i class="fas fa-rocket"></i> النظام جاهز للاستخدام الفعلي مع أداء ممتاز (ROC-AUC: 99.33%, PR-AUC: 94.95%, Precision: 100%, Recall: 93.46%) ويساعد بشكل فعال في كشف المعاملات الاحتيالية.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><i class="fas fa-shield-alt"></i> تقرير شامل - نظام كشف الاحتيال الذكي</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #6c757d;">
+                <i class="fas fa-calendar"></i> جميع الميزات والوظائف المذكورة أعلاه مطبقة ومفعّلة في النظام
+            </p>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: #6c757d;">
+                <i class="fas fa-code"></i> Python 3.11 | Streamlit | scikit-learn | XGBoost | Random Forest
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
